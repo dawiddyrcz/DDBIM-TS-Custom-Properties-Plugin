@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TEP Version="1.0">
+	<Product Id="DDBIMCustomProperties" UpgradeCode="0A0712B8-47A5-42E8-882B-7D6D448D5476" Version="0.1" Language="1033"
+		Name="DDBIM Custom Properties" Manufacturer="DDBIM Dawid Dyrcz"  Description= "This extension creates custom properties for report and drawings"
+		IconPath="%TEPDEFINITIONFILEFOLDER%\Icon.png" Type="extension">
+		<TeklaVersions>
+			<MinTeklaVersion Name="2025.0"/>
+			<MaxTeklaVersion Name="2099.1"/>
+		</TeklaVersions>
+	</Product>
+	 
+	<SourcePathVariables>
+		<SourcePathVariable Id="TepOutputFolder" Value="%TEPDEFINITIONFILEFOLDER%\output" Comment="This provides the location where the package builder is to save the package."/>
+		<SourcePathVariable Id="BinariesFolder" Value="%TEPDEFINITIONFILEFOLDER%\..\bin\Debug"/>
+		<SourcePathVariable Id="BinariesFolder2" Value="%TEPDEFINITIONFILEFOLDER%\..\..\DDBIMTeklaCustomPropertiesPlugin\bin\Debug"/>
+		<SourcePathVariable Id="StandardFileFolder" Value="%TEPDEFINITIONFILEFOLDER%"/>
+		<SourcePathVariable Id="MessagesFolder" Value="%TEPDEFINITIONFILEFOLDER%"/>
+		<SourcePathVariable Id="BitmapsFolder" Value="%TEPDEFINITIONFILEFOLDER%"/>
+    </SourcePathVariables>
+
+	<TargetPathVariables>
+		<PathVariable Id="ModelPluginsDirectory" Value="%ENVDIR%\extensions\plugins\tekla\model\"/>
+		<PathVariable Id="ModelApplicationsDirectory" Value="%ENVDIR%\extensions\applications\tekla\model\"/>
+		<PathVariable Id="ExtensionsDir" Value="%commonEnvFolder%\extensions\"/>
+		<PathVariable Id="BinariesTargetDirectory" Value="%ExtensionsDir%\DDBIMCustomProperties\"/>
+		<PathVariable Id="BitmapsDirectory" Value="%ENVDIR%\..\bitmaps\"/>
+		<PathVariable Id="AttributeFileDirectory" Value="%commonEnvFolder%\system\"/>
+		<PathVariable Id="CommonMacroDirectory" Value="%commonEnvFolder%\macros\modeling\"/>
+		<PathVariable Id="CustomPropertiesDir" Value="%commonEnvFolder%\extensions\custom\properties"/>
+	</TargetPathVariables>
+
+	<Component Id="TheExtensionComponent" Guid="E9628084-033D-4A62-A8C3-D33459619806">
+
+		<!--DLL files-->
+		<File Id="1" Source="%BinariesFolder%\DDBIMTeklaCustomProperties.dll" Target="%CustomPropertiesDir%"/>
+		<File Id="2" Source="%BinariesFolder2%\DDBIMTeklaCustomPropertiesPlugin.dll" Target="%BinariesTargetDirectory%"/>
+
+		<!--Thumbnail-->
+		<File Id="3" Source="%StandardFileFolder%\et_element_DDBIM Custom Properties.bmp" Target="%BitmapsDirectory%"/>
+		
+		<!--Group in catalog-->
+		<File Id="4" Source="%StandardFileFolder%\DDBIMCustomProperties_ComponentCatalog.ac.xml" Target="%AttributeFileDirectory%"/>
+
+	</Component>
+
+	<Feature Id="TheExtensionFeature" Title="ExtensionFeature">
+		<ComponentRef ReferenceId="TheExtensionComponent" />
+	</Feature>
+
+ </TEP>

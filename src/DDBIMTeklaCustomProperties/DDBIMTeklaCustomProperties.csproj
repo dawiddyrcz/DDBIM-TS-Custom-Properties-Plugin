@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\TeklaOpenAPI.2016.1.6171\build\TeklaOpenAPI.props" Condition="Exists('..\packages\TeklaOpenAPI.2016.1.6171\build\TeklaOpenAPI.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AA792ED1-A5A1-418A-8C17-32998C42F595}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DDBIMTeklaCustomProperties</RootNamespace>
+    <AssemblyName>DDBIMTeklaCustomProperties</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>false</Deterministic>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Tekla.Application.Library, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Application.Library.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Analysis, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Analysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Catalogs, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Catalogs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.CustomPropertyPlugin, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaCustomPropertyPlugin.2016.1.6171\lib\Tekla.Structures.CustomPropertyPlugin.dll</HintPath>
+    </Reference>
+    <Reference Include="Tekla.Structures.Datatype, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Datatype.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Dialog, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Dialog.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Drawing, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Drawing.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Model, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Plugins, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
+      <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Plugins.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BoltNameInteligent.cs" />
+    <Compile Include="BoltType1.cs" />
+    <Compile Include="BoltType4.cs" />
+    <Compile Include="Common\BeamWHLM.cs" />
+    <Compile Include="ConnectionCodeShort1.cs" />
+    <Compile Include="ConnectionCodeShort2.cs" />
+    <Compile Include="HoleNameInteligent.cs" />
+    <Compile Include="IsInstalled.cs" />
+    <Compile Include="IsParallelToXY.cs" />
+    <Compile Include="ConnectedPartWeight.cs" />
+    <Compile Include="ConnectionCode.cs" />
+    <Compile Include="IsColumnProperty.cs" />
+    <Compile Include="BoltName.cs" />
+    <Compile Include="IsStiffener.cs" />
+    <Compile Include="Common\IsStiffenerAlgorythm.cs" />
+    <Compile Include="Name.cs" />
+    <Compile Include="NumberWithoutDash.cs" />
+    <Compile Include="PlateBoltDiameter.cs" />
+    <Compile Include="PlateBoltDistX.cs" />
+    <Compile Include="PlateBoltDistEdge1X.cs" />
+    <Compile Include="PlateBoltDistEdge1Y.cs" />
+    <Compile Include="PlateBoltDistEdge2X.cs" />
+    <Compile Include="PlateBoltDistEdge2Y.cs" />
+    <Compile Include="PlateBoltDistY.cs" />
+    <Compile Include="PlateBoltHole.cs" />
+    <Compile Include="PlateBoltTolerance.cs" />
+    <Compile Include="PlateChampferSize.cs" />
+    <Compile Include="Properties\Version.cs" />
+    <Compile Include="WeightNet.cs" />
+    <Compile Include="WeldsCount.cs" />
+    <Compile Include="PlateChampfer.cs" />
+    <Compile Include="AZTNumber.cs" />
+    <Compile Include="NamePlusProfile.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="_Assets\DDBIMCustomProperties_ComponentCatalog.ac.xml" />
+    <Content Include="_Assets\et_element_DDBIM Custom Properties.bmp" />
+    <Content Include="_Assets\Icon.png" />
+    <Content Include="_Assets\TsepDefinition_2025plus.xml" />
+    <Content Include="_Assets\TsepDefinition.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="_Assets\License.txt" />
+    <None Include="_Build\1_Build.ps1" />
+    <None Include="_Build\2_SignOutput.ps1" />
+    <None Include="_Build\3_CreateTsep.ps1" />
+    <None Include="_Build\3_CreateTsep_Signed.ps1" />
+    <None Include="_Build\4_Reinstall_TSEP_2023.ps1" />
+    <None Include="packages.config" />
+    <None Include="_Build\99_Setup_Enviroment_Variables.ps1" />
+    <None Include="_Build\97_Uninstall_TSEP_From_All.ps1" />
+    <None Include="_Build\98_Trigger_TSEP_Installers.ps1" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\TeklaOpenAPI.2016.1.6171\build\TeklaOpenAPI.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\TeklaOpenAPI.2016.1.6171\build\TeklaOpenAPI.props'))" />
+  </Target>
+</Project>
