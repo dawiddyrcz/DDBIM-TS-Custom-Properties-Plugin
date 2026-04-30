@@ -63,6 +63,7 @@
     </Reference>
     <Reference Include="Tekla.Structures.CustomPropertyPlugin, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
       <HintPath>..\packages\TeklaCustomPropertyPlugin.2016.1.6171\lib\Tekla.Structures.CustomPropertyPlugin.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Tekla.Structures.Datatype, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
       <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Datatype.dll</HintPath>

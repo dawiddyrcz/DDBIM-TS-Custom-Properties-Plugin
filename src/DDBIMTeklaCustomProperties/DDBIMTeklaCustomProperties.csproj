@@ -54,6 +54,7 @@
     </Reference>
     <Reference Include="Tekla.Structures.CustomPropertyPlugin, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
       <HintPath>..\packages\TeklaCustomPropertyPlugin.2016.1.6171\lib\Tekla.Structures.CustomPropertyPlugin.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Tekla.Structures.Datatype, Version=2016.1.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=MSIL">
       <HintPath>..\packages\TeklaOpenAPI.2016.1.6171\lib\Tekla.Structures.Datatype.dll</HintPath>
@@ -125,6 +126,7 @@
     <None Include="_Build\2_SignOutput.ps1" />
     <None Include="_Build\3_CreateTsep.ps1" />
     <None Include="_Build\3_CreateTsep_Signed.ps1" />
+    <None Include="_Build\4_Reinstall_TSEP_2026.ps1" />
     <None Include="_Build\4_Reinstall_TSEP_2023.ps1" />
     <None Include="packages.config" />
     <None Include="_Build\99_Setup_Enviroment_Variables.ps1" />

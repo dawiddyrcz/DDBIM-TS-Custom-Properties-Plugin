@@ -1,6 +1,4 @@
-﻿using DDBIMCustomProperties.Common;
-using DDBIMTeklaCustomProperties;
-using DDBIMTeklaCustomPropertiesPlugin;
+﻿using DDBIMTeklaCustomProperties;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -16,16 +14,18 @@ namespace TestConsoleApp
     {
         static void Main(string[] args)
         {
+            var model = new Tekla.Structures.Model.Model();
+            var info = model.GetInfo();
+            Log(info.ModelPath);
 
-            //            Console.ReadKey();
-
-            //TestPlateBoltProperties();
-            FinderTest();
+            //FinderTest();
+            TestPlateBoltProperties();
         }
 
         private static void FinderTest()
         {
-            var finder = new CustomPropertiesFinder("DDBIMTeklaCustomProperties.dll");
+            var finder = new DDBIMTeklaCustomPropertiesPlugin
+                .CustomPropertiesFinder("DDBIMTeklaCustomProperties.dll");
             var properties = finder.GetCustomPropertyList();
 
             foreach (var property in properties)
@@ -36,42 +36,51 @@ namespace TestConsoleApp
 
         private static void TestPlateBoltProperties()
         {
-            var selected = new tsm.UI.ModelObjectSelector().GetSelectedObjects().ToList<tsm.Part>(true).FirstOrDefault();
-            var ppdX = new PlateBoltDistX();
-            var resultX = ppdX.GetStringProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultX);
+            var selectedList = new tsm.UI.ModelObjectSelector().GetSelectedObjects().ToList<tsm.Part>(true);
 
-            var ppdY = new PlateBoltDistY();
-            var resultY = ppdY.GetStringProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultY);
+            if (selectedList.Count == 0)
+            {
+                LogError($"{nameof(TestPlateBoltProperties)}: Nothing selected. Select one part.");
+                return;
+            }
 
-            var ppdeX = new PlateBoltDistEdge1X();
-            var resultEX = ppdeX.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultEX);
+            var selected = selectedList.FirstOrDefault();
 
-            var ppdeY = new PlateBoltDistEdge1Y();
-            var resultEY = ppdeY.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultEY);
+            var plateBoltDistX = new PlateBoltDistX();
+            var plateBoltDistXValue = plateBoltDistX.GetStringProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistXValue)}: {plateBoltDistXValue}");
 
-            var ppdeX2 = new PlateBoltDistEdge2X();
-            var resultEX2 = ppdeX2.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultEX2);
+            var plateBoltDistY = new PlateBoltDistY();
+            var plateBoltDistYValue = plateBoltDistY.GetStringProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistYValue)}: {plateBoltDistYValue}");
 
-            var ppdeY2 = new PlateBoltDistEdge2Y();
-            var resultEY2= ppdeY2.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultEY2);
+            var plateBoltDistEdge1X = new PlateBoltDistEdge1X();
+            var plateBoltDistEdge1XValue = plateBoltDistEdge1X.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistEdge1XValue)}: {plateBoltDistEdge1XValue}");
 
-            var ppdd = new PlateBoltDiameter();
-            var resultppdd = ppdd.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultppdd);
+            var plateBoltDistEdge1Y = new PlateBoltDistEdge1Y();
+            var plateBoltDistEdge1YValue = plateBoltDistEdge1Y.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistEdge1YValue)}: {plateBoltDistEdge1YValue}");
 
-            var ppddt = new PlateBoltTolerance();
-            var resultppddt = ppddt.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultppddt);
+            var plateBoltDistEdge2X = new PlateBoltDistEdge2X();
+            var plateBoltDistEdge2XValue = plateBoltDistEdge2X.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistEdge2XValue)}: {plateBoltDistEdge2XValue}");
 
-            var ppddh = new PlateBoltHole();
-            var resultppddh = ppddh.GetDoubleProperty(selected.Identifier.ID);
-            Debug.WriteLine(resultppddh);
+            var plateBoltDistEdge2Y = new PlateBoltDistEdge2Y();
+            var plateBoltDistEdge2YValue = plateBoltDistEdge2Y.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDistEdge2YValue)}: {plateBoltDistEdge2YValue}");
+
+            var plateBoltDiameter = new PlateBoltDiameter();
+            var plateBoltDiameterValue = plateBoltDiameter.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltDiameterValue)}: {plateBoltDiameterValue}");
+
+            var plateBoltTolerance = new PlateBoltTolerance();
+            var plateBoltToleranceValue = plateBoltTolerance.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltToleranceValue)}: {plateBoltToleranceValue}");
+
+            var plateBoltHole = new PlateBoltHole();
+            var plateBoltHoleValue = plateBoltHole.GetDoubleProperty(selected.Identifier.ID);
+            Log($"{nameof(plateBoltHoleValue)}: {plateBoltHoleValue}");
         }
 
         private static void TestStiffeners()
@@ -86,7 +95,7 @@ namespace TestConsoleApp
                 var selectedPart = selected.Current as tsm.Part;
                 if (selectedPart is null) continue;
 
-                var isStiffenerAlg = new IsStiffenerAlgorythm();
+                var isStiffenerAlg = new DDBIMCustomProperties.Common.IsStiffenerAlgorythm();
 
                 if (isStiffenerAlg.IsStiffener(selectedPart))
                 {
@@ -97,41 +106,24 @@ namespace TestConsoleApp
             selector.Select(new System.Collections.ArrayList(output.ToArray()));
         }
 
-        private static void TestGetDD_BAR_TYPE()
+        private static void Log(object value)
         {
-            var selector = new Tekla.Structures.Model.UI.ModelObjectSelector();
-            var selectedObjects = selector.GetSelectedObjects();
-
-            while (selectedObjects.MoveNext())
-            {
-                if (selectedObjects.Current is Tekla.Structures.Model.Part part)
-                {
-                    string type = string.Empty;
-
-                    part.GetReportProperty("CUSTOM.DD_BAR_ASSEMBLY_TYPE", ref type);
-
-                    Console.WriteLine("type");
-                    Console.WriteLine(type);
-                }
-
-                if (selectedObjects.Current is Tekla.Structures.Model.BoltGroup boltGroup)
-                {
-                    if (!boltGroup.ConnectAssemblies) Console.WriteLine("nn");
-
-                    var part2 = boltGroup.PartToBoltTo;
-                    string type = string.Empty;
-
-                    part2.GetReportProperty("CUSTOM.DD_BAR_ASSEMBLY_TYPE", ref type);
-                    Console.WriteLine("type");
-                    Console.WriteLine(type);
-                }
-            }
+            Log(value.ToString());
         }
 
         private static void Log(string value)
         {
             Console.WriteLine(value);
             Debug.WriteLine(value);
+        }
+
+        private static void LogError(string value)
+        {
+            var oldColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(value);
+            Debug.WriteLine(value);
+            Console.ForegroundColor = oldColor;
         }
     }
 }

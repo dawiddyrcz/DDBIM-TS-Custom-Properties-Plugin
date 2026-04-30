@@ -67,7 +67,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(571, 353);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(676, 331);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // valueValue_label
@@ -78,7 +78,7 @@
             this.valueValue_label.AutoSize = true;
             this.structuresExtender.SetBindPropertyName(this.valueValue_label, null);
             this.tableLayoutPanel1.SetColumnSpan(this.valueValue_label, 2);
-            this.valueValue_label.Location = new System.Drawing.Point(331, 333);
+            this.valueValue_label.Location = new System.Drawing.Point(331, 311);
             this.valueValue_label.Margin = new System.Windows.Forms.Padding(20, 3, 3, 3);
             this.valueValue_label.Name = "valueValue_label";
             this.valueValue_label.Size = new System.Drawing.Size(17, 17);
@@ -101,7 +101,7 @@
             this.listBox1.Name = "listBox1";
             this.tableLayoutPanel1.SetRowSpan(this.listBox1, 3);
             this.listBox1.ScrollAlwaysVisible = true;
-            this.listBox1.Size = new System.Drawing.Size(150, 344);
+            this.listBox1.Size = new System.Drawing.Size(150, 327);
             this.listBox1.TabIndex = 0;
             this.listBox1.SelectedIndexChanged += new System.EventHandler(this.ListBox1_SelectedIndexChanged);
             // 
@@ -113,7 +113,7 @@
             this.copy_button.AutoSize = true;
             this.copy_button.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.structuresExtender.SetBindPropertyName(this.copy_button, null);
-            this.copy_button.Location = new System.Drawing.Point(495, 1);
+            this.copy_button.Location = new System.Drawing.Point(600, 1);
             this.copy_button.Margin = new System.Windows.Forms.Padding(1);
             this.copy_button.MinimumSize = new System.Drawing.Size(75, 0);
             this.copy_button.Name = "copy_button";
@@ -134,7 +134,7 @@
             this.name_textBox.Margin = new System.Windows.Forms.Padding(1);
             this.name_textBox.Name = "name_textBox";
             this.name_textBox.ReadOnly = true;
-            this.name_textBox.Size = new System.Drawing.Size(342, 25);
+            this.name_textBox.Size = new System.Drawing.Size(447, 25);
             this.name_textBox.TabIndex = 2;
             // 
             // description_textBox
@@ -150,7 +150,7 @@
             this.description_textBox.Multiline = true;
             this.description_textBox.Name = "description_textBox";
             this.description_textBox.ReadOnly = true;
-            this.description_textBox.Size = new System.Drawing.Size(415, 295);
+            this.description_textBox.Size = new System.Drawing.Size(520, 273);
             this.description_textBox.TabIndex = 3;
             // 
             // valueText_label
@@ -160,7 +160,7 @@
             this.structuresExtender.SetAttributeTypeName(this.valueText_label, null);
             this.valueText_label.AutoSize = true;
             this.structuresExtender.SetBindPropertyName(this.valueText_label, null);
-            this.valueText_label.Location = new System.Drawing.Point(153, 333);
+            this.valueText_label.Location = new System.Drawing.Point(153, 311);
             this.valueText_label.Margin = new System.Windows.Forms.Padding(3);
             this.valueText_label.Name = "valueText_label";
             this.valueText_label.Size = new System.Drawing.Size(155, 17);
@@ -178,7 +178,7 @@
             this.tabControl1.Margin = new System.Windows.Forms.Padding(4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(579, 383);
+            this.tabControl1.Size = new System.Drawing.Size(684, 361);
             this.tabControl1.TabIndex = 1;
             // 
             // list_tabPage
@@ -190,7 +190,7 @@
             this.list_tabPage.Location = new System.Drawing.Point(4, 26);
             this.list_tabPage.Margin = new System.Windows.Forms.Padding(0);
             this.list_tabPage.Name = "list_tabPage";
-            this.list_tabPage.Size = new System.Drawing.Size(571, 353);
+            this.list_tabPage.Size = new System.Drawing.Size(676, 331);
             this.list_tabPage.TabIndex = 0;
             this.list_tabPage.Text = "List";
             this.list_tabPage.UseVisualStyleBackColor = true;
@@ -201,12 +201,12 @@
             this.structuresExtender.SetAttributeTypeName(this, null);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.structuresExtender.SetBindPropertyName(this, null);
-            this.ClientSize = new System.Drawing.Size(579, 383);
+            this.ClientSize = new System.Drawing.Size(684, 361);
             this.Controls.Add(this.tabControl1);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4);
-            this.MinimumSize = new System.Drawing.Size(595, 422);
+            this.MinimumSize = new System.Drawing.Size(700, 400);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DDBIM Custom Properties";
